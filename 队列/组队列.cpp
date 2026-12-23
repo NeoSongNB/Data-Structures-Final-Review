@@ -3,62 +3,52 @@
 #include <map>
 #include <string>
 using namespace std;
-
 int main()
 {
-    int t, n, x;
-    cin >> t;
+	int t, n, x;	// t：组数 n：当前组的成员数量 x：成员编号
+	cin >> t;
 
-    map<int, int> group;  // 元素 -> 所属组编号
-    queue<int> q;         // 组编号队列
-    queue<int> team[10];  // 每个组自己的成员队列
+	map<int, int> group;	// key：成员编号 value：所属组编号  记录每一个成员的组号
+	queue<int> q;			// 总队列，存储各组的排队顺序
+	queue<int> team[10];	// 成员队列，存储每个组的内部成员。每个队列元素是一个组
 
-    // 记录每个元素属于哪个组
-    for (int i = 0; i < t; i++)
-    {
-        cin >> n;
-        for (int j = 0; j < n; j++)
-        {
-            cin >> x;
-            group[x] = i;
-        }
-    }
+	// 记录每一个组员的组号
+	for (int i = 0; i < t; i++)
+	{
+		cin >> n;		// 当前组的成员数量
+		for (int j = 0; j < n; j++)
+		{
+			cin >> x;	// 每个组员
+			group[x] = i;	// 对应记录组号
+		}
+	}
 
-    string op;
-    bool first = true;
+	string op;			// 操作命令
+	bool first = true;	// 是否为第一个输出的元素 控制输出空格
+	while (cin >> op && op != "STOP")
+	{
+		if (op == "ENQUEUE")
+		{
+			cin >> x;
+			int g = group[x];		// 入队成员的组号
+			// 当前队列还没有 g 组
+			if (team[g].empty())		
+				q.push(g);		// 创建一个组
 
-    while (cin >> op && op != "STOP")
-    {
-        if (op == "ENQUEUE")
-        {
-            cin >> x;
-            int g = group[x];
-
-            // 如果该组没有成员在排队，将组编号入队
-            if (team[g].empty())
-                q.push(g);
-
-            // 将成员加入所属组的队尾
-            team[g].push(x);
-        }
-        else if (op == "DEQUEUE")
-        {
-            int g = q.front();
-
-            if (!first)
-                cout << " ";
-
-            cout << team[g].front();
-            first = false;
-
-            team[g].pop();
-
-            // 如果该组所有成员均已出队，组编号也出队
-            if (team[g].empty())
-                q.pop();
-        }
-    }
-
-    cout << endl;
-    return 0;
+			team[g].push(x);	// 成员进组
+		}
+		else if (op == "DEQUEUE")
+		{
+			int g = q.front();		// 首当其冲
+			if (!first)
+				cout << " ";
+			cout << team[g].front();
+			team[g].pop();
+			first = false;
+			if (team[g].empty())
+				q.pop();
+		}
+	}
+	cout << endl;
+	return 0;
 }
