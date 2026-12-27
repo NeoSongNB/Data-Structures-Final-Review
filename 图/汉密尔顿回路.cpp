@@ -18,7 +18,7 @@ bool check(vector<int>& path)
     if(path[0] != path[n - 1])
         return false;
 
-    for(int i = 0; i < n - 1; i++)
+    for(int i = 0; i < n - 1; i++)      // 不要越界！！！最后一个顶点就是起点呀
     {
         int u = path[i];     // 当前顶点
         int v = path[i + 1]; // 下一个顶点
