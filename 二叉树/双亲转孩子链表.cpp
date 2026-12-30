@@ -75,14 +75,13 @@ int main()
         int i = 0;
         Node* root = build(s, i);
 
-        vector<Node*> order; // 层序遍历结果
+        vector<Node*> order;    // 层序遍历结果
         levelOrder(root, order);
 
         // 输出所有结点的数据
         for(int i = 0; i < order.size(); i++)
         {
-            if(i > 0)
-                cout << " ";
+            if(i > 0) cout << " ";
             cout << order[i]->data;
         }
         cout << endl;
