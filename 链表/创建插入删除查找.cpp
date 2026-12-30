@@ -4,7 +4,10 @@ struct ListNode
 {
 	int data;
 	ListNode* next;
+	ListNode(int x, ListNode* nxt) : data(x), next(nxt){}
+	ListNode(int x) : data(x), next(nullptr){}
 };
+
 void print(ListNode* p)
 {
 	while (p)
@@ -18,18 +21,18 @@ int main()
 {
 	int n, pos, x;
 	cin >> n;
-	ListNode dummy{ 0, nullptr };
-	ListNode* tail = &dummy;
+	ListNode* dummy = new ListNode(0);
+	ListNode* tail = dummy;
 
 	// 创建链表
 	for (int i = 0; i < n; i++)
 	{
 		cin >> x;
-		tail->next = new ListNode{ x,nullptr };
+		tail->next = new ListNode(x);
 		tail = tail->next;
 	}
 
-	print(dummy.next);
+	print(dummy->next);
 
 	// 插入 删除 查找
 	for (int op = 1; op <= 6; op++)
@@ -41,7 +44,7 @@ int main()
 			cin >> x;
 
 		// 寻找前驱结点pre
-		ListNode* pre = &dummy;
+		ListNode* pre = dummy;
 		for (int i = 0; i < pos - 1 && pre; i++)  // 注意pre的位置！！！！
 		{
 			pre = pre->next;
@@ -57,7 +60,7 @@ int main()
 		// 插入
 		if (op <= 2)
 		{
-			pre->next = new ListNode{x, pre->next};
+			pre->next = new ListNode(x, pre->next);
 		}
 
 		// 删除
@@ -74,7 +77,7 @@ int main()
 			cout << pre->next->data << endl;
 			continue;
 		}
-		print(dummy.next);
+		print(dummy->next);
 	}
 	return 0;
 
