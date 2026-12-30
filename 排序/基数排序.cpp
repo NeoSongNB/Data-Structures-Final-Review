@@ -16,6 +16,22 @@ void print()
     cout << endl;
 }
 
+void print(vector<long long> bucket[])
+{
+    for(int i = 0; i < 10; i++)
+    {
+        cout << i << ":";
+        if(bucket[i].empty())
+            cout << "NULL";
+        else
+        {
+            for(long long x : bucket[i])
+                cout << "->" << x;
+            cout << "->^";
+        }
+        cout << endl;
+    }
+}
 void radixSort(int n)
 {
 
@@ -46,22 +62,8 @@ void radixSort(int n)
             int pos = (x / exp) % 10; // 取出对应权值下的尾数 放入对应编号桶
             bucket[pos].push_back(x);
         }
-        // 输出分配结果
-        for(int i = 0; i < 10; i++)
-        {
-            cout << i << ":";
-            if(bucket[i].empty())
-                cout << "NULL";
-            else
-            {
-                for(long long x : bucket[i])
-                    cout << "->" << x;
-                cout << "->^";
-            }
-            cout << endl;
-        }
+        print(bucket);
 
-        // 2. 收集
         a.clear();
 
         for(int i = 0; i < 10; i++)
